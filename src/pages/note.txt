@@ -1,0 +1,4 @@
+1) LOgin page
+
+2) Admin page - 
+    - Dashboard screen (when admin logins , this page appears)- top of the table there will be an add option to add workers - list of workers in a table format which contains ID , Name, Role, status(active/inactive) -while double clicking on names we can see the permissions like access to inventory , total profit , need help? button , connect to loom-link support team etc- admin can tick the permissions to grant it  - inside this we need an edit button to delete workers . 
