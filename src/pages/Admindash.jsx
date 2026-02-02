@@ -30,7 +30,7 @@ export default function AdminDashboard() {
   const fetchUsers = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get("http://159.89.163.107:8080/api/admin/users", {
+      const response = await axios.get("http://159.203.5.70:8080/api/admin/users", {
         withCredentials: true
       });
       const formattedData = response.data.map(user => ({
@@ -66,7 +66,7 @@ export default function AdminDashboard() {
       };
 
       await axios.get(
-        "http://159.89.163.107:8080/api/admin/users/permissions",
+        "http://159.203.5.70:8080/api/admin/users/permissions",
         { params: payload, withCredentials: true }
       );
 
@@ -85,7 +85,7 @@ export default function AdminDashboard() {
     try {
       setIsLoading(true);
       const payload = { ...newWorker, active: true };
-      await axios.post("http://159.89.163.107:8080/api/admin/users", payload, { withCredentials: true });
+      await axios.post("http://159.203.5.70:8080/api/admin/users", payload, { withCredentials: true });
       
       setShowAddModal(false);
       setNewWorker({ username: "", password: "", fullName: "", email: "", phoneNumber: "", role: "STAFF", permissions: [] });
@@ -126,7 +126,7 @@ export default function AdminDashboard() {
         permissions: editingWorker.permissions
       };
 
-      await axios.post(`http://159.89.163.107:8080/api/admin/users/${editingWorker.id}`, payload, { withCredentials: true });
+      await axios.post(`http://159.203.5.70:8080/api/admin/users/${editingWorker.id}`, payload, { withCredentials: true });
       setShowEditModal(false);
       fetchUsers();
       alert("Updated successfully!");
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
   const handleDeleteWorker = async () => {
     try {
       setIsLoading(true);
-      await axios.delete(`http://159.89.163.107:8080/api/admin/users/${workerToDelete.id}`, { withCredentials: true });
+      await axios.delete(`http://159.203.5.70:8080/api/admin/users/${workerToDelete.id}`, { withCredentials: true });
       setWorkers(prev => prev.filter(w => w.id !== workerToDelete.id));
       setWorkerToDelete(null);
     } catch (err) {

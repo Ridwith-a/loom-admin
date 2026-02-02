@@ -27,7 +27,7 @@ export default function AdminLogin() {
     setError("");
 
     try {
-      const response = await axios.post("http://159.89.163.107:8080/api/auth/login", {
+      const response = await axios.post("http://159.203.5.70:8080/api/auth/login", {
         username: username,
         password: password,
       },{timeout: 5000});
@@ -134,10 +134,10 @@ export default function AdminLogin() {
                 placeholder="••••••••"
                 className="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
-              <FontAwesomeIcon
+              {/* <FontAwesomeIcon
                 icon={faLock}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm"
-              />
+              /> */}
             </div>
           </div>
 
