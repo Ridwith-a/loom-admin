@@ -1,29 +1,32 @@
 import { Route, Routes, Navigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import './App.css';
 import Login from './pages/Login';
 import Admindash from './pages/Admindash'; 
-import WorkerChat from './worker/WorkerChat';
 
 function App() {
-  // Helper to check if user is logged in
-  const isAuthenticated = () => !!localStorage.getItem("userSession");
+  // 1. App tracks the login state
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
+
+  useEffect(() => {
+    const checkAuth = () => {
+      setIsLoggedIn(!!localStorage.getItem("token"));
+    };
+    // 2. App listens for the "storage" event from Login.jsx
+    window.addEventListener("storage", checkAuth);
+    return () => window.removeEventListener("storage", checkAuth);
+  }, []);
 
   return (
     <Routes>
-      <Route path="/" element={<Login />} />
+      <Route path="/" element={!isLoggedIn ? <Login /> : <Navigate to="/admin-dash" replace />} />
       
-      {/* Protected Routes */}
       <Route 
         path="/admin-dash" 
-        element={isAuthenticated() ? <Admindash /> : <Navigate to="/" />} 
-      />
-      <Route 
-        path="/worker-chat" 
-        element={isAuthenticated() ? <WorkerChat /> : <Navigate to="/" />} 
+        element={isLoggedIn ? <Admindash /> : <Navigate to="/" replace />} 
       />
       
-      {/* Catch-all redirect */}
-      <Route path="*" element={<Navigate to="/" />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
